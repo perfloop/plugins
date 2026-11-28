@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "perfloop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Perfloop finds performance problems, bugs and security flaws in your code. Each change comes with proof: a measurement or a tested assertion. Your coding agent can steer it.",
   "author": {
     "name": "Perfloop",
@@ -14,6 +14,8 @@
   "keywords": [
     "performance",
     "performance-engineering",
+    "bugs",
+    "security",
     "latency",
     "optimization",
     "mcp"
@@ -23,36 +25,36 @@
       "interface": {
         "displayName": "Perfloop",
         "shortDescription": "Always-on, proven engineering.",
-        "longDescription": "Perfloop finds performance problems, bugs and security flaws in your code. Perfloop measures each performance change it proposes against the original code. Your team chooses the repos and goals Perfloop works on.\n\nEach correctness claim proves one stated assertion about the code with the change. A bug fix or security repair must fail its test on the original code and pass after the change. Your plan and each repo's settings in Setup decide which kinds of work Perfloop does. Security work is defensive: Perfloop finds security flaws in the repos you connect and proves fixes for them. It is available on Pro and Enterprise, once the Perfloop team turns it on for your workspace. Only members of your workspace can see a security Case, even for a public repo. When Perfloop reviews a pull request on a public repo, the review leaves out security findings. Perfloop does not open a pull request or issue for a security fix on a public repo. Download the fix from the Case; if someone else maintains the repo, send it to them privately. Read https://perfloop.ai/docs/work/security before sharing a finding.\n\nWith Perfloop connected, your agent can submit a branch or a pull request, and Perfloop lists ranked hypotheses on the changed code, each with a size estimate. Read a Case's evidence and measurements. Start or stop work on it, and steer it with feedback. Decide what waits in the Inbox, such as a pull request that is ready to open.\n\nPerfloop opens pull requests. It cannot approve or merge one, and it cannot deploy. Every write is recorded under your account.\n\nYou need a Perfloop account with a connected GitHub repo. You sign in with that account, and your role in the workspace decides what the agent can read or change. Tools that start work say so, because that work is paid from the workspace's Usage balance.",
+        "longDescription": "Perfloop finds performance problems, bugs and security flaws in your code. Perfloop measures each performance change it proposes against the original code. Your team chooses the repos and goals Perfloop works on.\n\nEach correctness claim proves one stated assertion about the changed code. For a bug fix or security repair, the check must fail on the original code and pass with the change. Security work is defensive: Perfloop finds security flaws in the repos you connect and proves fixes for them. It is not on in every workspace, and each repo has its own Security work switch in Setup; https://perfloop.ai/docs/work/security says where it is available. Keep a security finding out of public pull requests and issues: download the fix from the Case and send it privately to the repo's maintainers. Read the security guide before sharing a finding.\n\nWith Perfloop connected, an agent can submit a branch or a pull request. Perfloop then ranks possible problems in the changed code, not yet proven, each with a work estimate. The agent can read a Case's evidence and measurements, start or stop work on it, and steer it with feedback. It can approve or reject what waits in the Inbox, such as a pull request that is ready to open.\n\nPerfloop opens pull requests. It cannot approve a pull request on the code host, merge one, or deploy. Every write is recorded under your account.\n\nYou need a Perfloop account with a connected code host, such as GitHub. You sign in with that account, and your role in the workspace decides what the agent can read or change. Tools that start work say so, because that work is paid from the workspace's Usage balance.",
         "developerName": "Perfloop",
         "category": "Developer Tools",
         "capabilities": [
           "List Cases and read the evidence and code behind each one",
           "Start or stop work on a Case",
           "File feedback that steers the work",
-          "Read the model Perfloop keeps of your system",
+          "Read what Perfloop has learned about your repos",
           "Create an Initiative and steer its research",
           "Submit a branch or pull request and read ranked hypotheses about performance, bugs and security",
-          "Decide what waits in the Inbox"
+          "Approve or reject what waits in the Inbox"
         ],
         "websiteURL": "https://perfloop.ai",
         "supportURL": "https://perfloop.ai/contact",
         "privacyPolicyURL": "https://perfloop.ai/privacy",
         "termsOfServiceURL": "https://perfloop.ai/terms",
         "defaultPrompt": [
-          "Which Perfloop Cases on my repo are verified, and what did each one measure?",
-          "What performance problems, bugs and security flaws did Perfloop find on my open pull request?",
+          "Which Perfloop Cases on my repo are verified, and what did each one prove?",
+          "What does Perfloop suspect is slow or wrong in my repo?",
           "What is waiting for my decision in the Perfloop Inbox?"
         ],
         "brandColor": "#3B82AF",
         "brandColorDark": "#3B82AF",
         "composerIcon": "./assets/icon.png",
-        "composerIconDark": "./assets/icon-dark.png",
-        "logo": "./assets/logo.png",
-        "logoDark": "./assets/logo-dark.png"
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon.png"
       },
       "publication": {
-        "release_notes": "Adds the Perfloop agent skill and describes performance, bug and security work, each with proof."
+        "release_notes": "First release in the ChatGPT and Codex directory. Connects to the Perfloop MCP server to read Cases and their proof, submit a branch or pull request, and approve or reject Inbox items."
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "name": "perfloop",
   "displayName": "Perfloop",
-  "version": "1.1.1",
-  "description": "Perfloop finds performance problems, bugs and security flaws in your code. Each change comes with proof: a measurement or a tested assertion. Your coding agent can steer it.",
+  "version": "1.1.2",
+  "description": "Perfloop works on your codebase in the background. It finds deep performance problems, bugs and security flaws, fixes them, and opens a pull request with the proof attached. You set the goals. Your team reviews it like any other pull request.",
   "author": {
     "name": "Perfloop",
     "email": "hello@perfloop.ai",
